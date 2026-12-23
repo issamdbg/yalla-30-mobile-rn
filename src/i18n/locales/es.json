@@ -385,7 +385,7 @@
   "account.tabOrders": "Mis pedidos",
   "account.tabWishlist": "Favoritos",
   "account.tabTickets": "Entradas",
-  "account.memberSince": "Miembro desde {date}",
+  "account.memberSince": "Miembro desde",
   "account.accountType": "Tipo de cuenta",
   "account.localAccount": "Cuenta local sin conexión",
   "account.totalOrders": "Total de pedidos",

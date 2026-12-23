@@ -385,7 +385,7 @@
   "account.tabOrders": "Siparişlerim",
   "account.tabWishlist": "İstek Listesi",
   "account.tabTickets": "Biletler",
-  "account.memberSince": "{date} tarihinden beri üye",
+  "account.memberSince": "Üyelik Tarihi",
   "account.accountType": "Hesap Türü",
   "account.localAccount": "Yerel Çevrimdışı Hesap",
   "account.totalOrders": "Toplam Sipariş",

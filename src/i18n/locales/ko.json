@@ -385,7 +385,7 @@
   "account.tabOrders": "내 주문",
   "account.tabWishlist": "위시리스트",
   "account.tabTickets": "티켓",
-  "account.memberSince": "{date} 가입",
+  "account.memberSince": "가입일",
   "account.accountType": "계정 유형",
   "account.localAccount": "로컬 오프라인 계정",
   "account.totalOrders": "총 주문 수",

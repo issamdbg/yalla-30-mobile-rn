@@ -11,7 +11,7 @@ This repository is **not** a WebView or Capacitor wrapper: every screen is a nat
 ## Highlights
 
 - **Match Center** — full 2030 schedule, live status, 4 groups (A–D) with standings, knock-out bracket stages, match details, events and ticket booking (Cat 3 / Cat 2 / Cat 1 / VIP Hospitality) with saved bookings.
-- **Explore Morocco** — 377 locally bundled destinations across 19 host cities: hotels, restaurants, attractions, transport, pharmacies, hospitals, schools, banks, exchanges and companies. Search, category/city/budget filters, sorting and smart itinerary banner.
+- **Explore Morocco** — 431 locally bundled destinations across 18 host cities and regions: hotels, restaurants, attractions, transport, pharmacies, hospitals, schools, banks, exchanges and companies. Search, category/city/budget filters, sorting and smart itinerary banner.
 - **Official Store** — 10 licensed products with local artwork, size selection, cart, wishlist, promo codes, product reviews (1 review per product per device), 3-step checkout, order confirmation and live order tracking with a 4-stage progress timeline.
 - **Smart AI Guide** — on-device assistant answering questions about matches, cities, stadiums, tickets, the store and currency. Optionally connects to a remote LLM backend when `EXPO_PUBLIC_API_BASE_URL` is provided.
 - **Proximity Engine** — finds the nearest host stadium and essential amenities (restaurants, hospitals, transport) around every stadium using the Haversine formula, fully offline; optional GPS via `expo-location`.
@@ -84,6 +84,8 @@ cd android
 ./gradlew assembleDebug
 # APK → android/app/build/outputs/apk/debug/app-debug.apk
 ```
+
+> **Windows note — long paths:** React Native's autolinked codegen targets generate C++ object paths longer than the legacy 260-character `MAX_PATH` limit (notably for `react-native-screens` and `react-native-safe-area-context`). On Windows, either enable long paths (`LongPathsEnabled = 1` under `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem`, then reboot) or build from a short physical path (for example `C:\y`) with those two packages resolved from short directories. Otherwise Ninja stops with `Filename longer than 260 characters`.
 
 Native identifiers are configured in `app.json`:
 
@@ -225,9 +227,12 @@ Dark Moroccan theme defined in `src/theme.ts`:
 ## Validation Status
 
 - `npm run typecheck` — TypeScript strict check passes
-- `npm run export:android` — Android production JS bundle exports successfully
-- `npm run export:ios` — iOS production JS bundle exports successfully
-- Native projects are generated with `npx expo prebuild`; Android APK can be built with Gradle, iOS via Xcode on macOS
+- `npm run export:android` — Android production JS bundle exports successfully (Hermes bytecode)
+- `npm run export:ios` — iOS production JS bundle exports successfully (Hermes bytecode)
+- `npx expo prebuild --platform android --no-install` — generates the native Android project cleanly (includes the `plugins/withDarkSystemBars` config plugin, which sets dark system bars / light icons on Android)
+- Android debug build — `./gradlew assembleDebug -PreactNativeArchitectures=x86_64 --no-daemon` → **BUILD SUCCESSFUL** (`app-debug.apk`, ~61 MB, launchable activity `ma.yalla30.app.MainActivity`, Hermes + New Architecture native libraries). Built locally from a short path to work around the Windows 260-character limit described above; only the `x86_64` debug ABI was compiled here.
+- Android emulator smoke test (API 31, x86_64) — installed the debug APK and exercised the main flows without runtime errors: all 5 tabs; Explore destination detail; Store product → size → add to cart; promo code `YALLA2030` discount; 3-step checkout with the demo card; order confirmation and order details; local account sign-up / sign-in persistence; match ticket booking and saved ticket in Account → Tickets; Admin Portal login (`admin` / `admin`) with live revenue/order stats; offline AI Guide response; English ↔ French language switch.
+- iOS native build — requires macOS + Xcode; Expo CLI skips iOS prebuild on Windows, so native iOS compilation has not been run on this machine
 
 ---
 

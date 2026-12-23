@@ -404,7 +404,7 @@ export const en = {
   'account.tabOrders': 'My Orders',
   'account.tabWishlist': 'Wishlist',
   'account.tabTickets': 'Tickets',
-  'account.memberSince': 'Member since {date}',
+  'account.memberSince': 'Member since',
   'account.accountType': 'Account Type',
   'account.localAccount': 'Local Offline Account',
   'account.totalOrders': 'Total Orders',

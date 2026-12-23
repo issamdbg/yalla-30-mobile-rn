@@ -385,7 +385,7 @@
   "account.tabOrders": "注文履歴",
   "account.tabWishlist": "お気に入り",
   "account.tabTickets": "チケット",
-  "account.memberSince": "{date}から入会",
+  "account.memberSince": "入会日",
   "account.accountType": "アカウント種別",
   "account.localAccount": "端末内オフラインアカウント",
   "account.totalOrders": "総注文数",

@@ -385,7 +385,7 @@
   "account.tabOrders": "我的订单",
   "account.tabWishlist": "心愿单",
   "account.tabTickets": "门票",
-  "account.memberSince": "{date} 加入",
+  "account.memberSince": "加入日期",
   "account.accountType": "账户类型",
   "account.localAccount": "本地离线账户",
   "account.totalOrders": "订单总数",

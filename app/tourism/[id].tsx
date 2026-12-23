@@ -58,6 +58,13 @@ export default function TourismDetailScreen() {
   const budget = BUDGET_META[item.budget] ?? BUDGET_FALLBACK[item.budget] ?? BUDGET_FALLBACK.medium;
   const city = cities.find((entry) => entry.id === item.cityId);
   const cityName = city?.name ?? item.cityId.charAt(0).toUpperCase() + item.cityId.slice(1);
+  const citySuffix = `, ${cityName}`;
+  const heroAddress = item.address.toLowerCase().endsWith(citySuffix.toLowerCase())
+    ? item.address.slice(0, item.address.length - citySuffix.length)
+    : item.address;
+  const fullAddress = item.address.toLowerCase().includes(cityName.toLowerCase())
+    ? item.address
+    : `${item.address}, ${cityName}`;
   const nearest = findNearestStadium(item.coordinates, stadiums);
   const tags = item.tags?.values ?? [];
 
@@ -117,7 +124,7 @@ export default function TourismDetailScreen() {
             <View style={styles.cityRow}>
               <Ionicons name="location" size={12} color={colors.goldBright} />
               <Text style={styles.cityText} numberOfLines={1}>
-                {cityName} • {item.address}
+                {cityName} • {heroAddress}
               </Text>
             </View>
             <Text style={styles.title}>{item.name}</Text>
@@ -144,7 +151,7 @@ export default function TourismDetailScreen() {
           <View style={styles.factDivider} />
           <FactRow icon="wallet-outline" label={t('tourism.budget')} value={t(budget.key)} valueColor={budget.color} />
           <View style={styles.factDivider} />
-          <FactRow icon="location-outline" label={t('tourism.address')} value={`${item.address}, ${cityName}`} />
+          <FactRow icon="location-outline" label={t('tourism.address')} value={fullAddress} />
           <View style={styles.factDivider} />
           <FactRow
             icon="navigate-outline"

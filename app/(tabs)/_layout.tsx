@@ -1,13 +1,15 @@
 import React from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, fonts } from '../../src/theme';
 import { useSettings } from '../../src/context/SettingsContext';
 import { AppHeader } from '../../src/components/AppHeader';
 
 export default function TabsLayout() {
   const { t } = useSettings();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
@@ -17,7 +19,10 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: colors.bg },
         tabBarActiveTintColor: colors.goldBright,
         tabBarInactiveTintColor: colors.textDim,
-        tabBarStyle: styles.tabBar,
+        tabBarStyle: [
+          styles.tabBar,
+          { height: 58 + insets.bottom, paddingBottom: 8 + insets.bottom },
+        ],
         tabBarLabelStyle: styles.tabLabel,
         tabBarItemStyle: styles.tabItem,
         tabBarHideOnKeyboard: true,
@@ -83,8 +88,6 @@ const styles = StyleSheet.create({
     borderTopColor: 'rgba(255,255,255,0.08)',
     borderTopWidth: 1,
     paddingTop: 7,
-    height: Platform.OS === 'ios' ? 88 : 68,
-    paddingBottom: Platform.OS === 'ios' ? 24 : 8,
     elevation: 0,
   },
   tabLabel: {

@@ -385,7 +385,7 @@
   "account.tabOrders": "Мои заказы",
   "account.tabWishlist": "Избранное",
   "account.tabTickets": "Билеты",
-  "account.memberSince": "Участник с {date}",
+  "account.memberSince": "Участник с",
   "account.accountType": "Тип аккаунта",
   "account.localAccount": "Локальный офлайн-аккаунт",
   "account.totalOrders": "Всего заказов",

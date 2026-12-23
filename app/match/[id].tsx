@@ -214,7 +214,9 @@ export default function MatchDetailScreen() {
             <Ionicons name="ticket-outline" size={20} color={colors.goldBright} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.ticketCtaTitle}>{t('matches.ticketsHeading1')}</Text>
+            <Text style={styles.ticketCtaTitle}>
+              {t('matches.ticketsHeading1')} {t('matches.ticketsHeading2')}
+            </Text>
             <Text style={styles.ticketCtaSub} numberOfLines={2}>
               {match.status === 'upcoming'
                 ? `${stageLabel(match.stage, t)} • ${t('matches.fromPrice')}`

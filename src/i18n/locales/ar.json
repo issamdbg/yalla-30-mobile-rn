@@ -385,7 +385,7 @@
   "account.tabOrders": "طلباتي",
   "account.tabWishlist": "قائمة الأمنيات",
   "account.tabTickets": "التذاكر",
-  "account.memberSince": "عضو منذ {date}",
+  "account.memberSince": "عضو منذ",
   "account.accountType": "نوع الحساب",
   "account.localAccount": "حساب محلي غير متصل",
   "account.totalOrders": "إجمالي الطلبات",

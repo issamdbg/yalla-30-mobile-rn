@@ -59,7 +59,7 @@ export const matches: Match[] = [
     date: "2030-06-09T18:00:00Z",
     homeTeamId: "bra",
     awayTeamId: "jpn",
-    stadiumId: "tangier",
+    stadiumId: "ibn-batouta",
     groupId: "group-c",
     stage: "Group Stage",
     status: "upcoming"
